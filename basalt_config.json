@@ -7,7 +7,7 @@
       "gpu": "all",
       "kv": "int8",
       "max-context": 75000,
-      "max-running": 1,
+      "max-running": 8,
       "vision": "off",
       "spec": 8,
       "reasoning-effort": "high",
