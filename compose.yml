@@ -1,0 +1,30 @@
+services:
+  basalt:
+    image: basalt:0.10.0
+    restart: "no"
+    gpus: all
+    ports:
+      - "127.0.0.1:8000:8000"
+    command:
+      - --api-key-file
+      - /data/api_key
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 2048
+    volumes:
+      - basalt-data:/data
+      - basalt-models:/models:ro
+      - ./basalt_config.json:/data/basalt_config.json:ro
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+    stop_grace_period: 2m
+volumes:
+  basalt-data:
+  basalt-models:

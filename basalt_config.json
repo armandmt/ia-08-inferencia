@@ -1,0 +1,21 @@
+{
+  "version": 2,
+  "models": [
+    {
+      "model": "/models/Qwen4-35B-A3B-NVFP4.basalt",
+      "alias": "qwen4-35b-a3b-nvfp4",
+      "gpu": "all",
+      "kv": "int8",
+      "max-context": 75000,
+      "max-running": 1,
+      "vision": "off",
+      "spec": 8,
+      "reasoning-effort": "high",
+      "ple-io": "direct"
+    }
+  ],
+  "server": {
+    "port": 8000,
+    "health-loading": "503"
+  }
+}
